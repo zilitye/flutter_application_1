@@ -6,11 +6,13 @@ import 'package:flutter_application_1/components/mood_selector.dart';
 class HomePage extends StatelessWidget {
   final bool isDarkMode;
   final void Function() onToggleTheme;
+  final Widget bottomNavigationBar;
 
   const HomePage({
     super.key,
     required this.isDarkMode,
     required this.onToggleTheme,
+    required this.bottomNavigationBar,
   });
 
   void doSomething() {
@@ -39,7 +41,9 @@ class HomePage extends StatelessWidget {
             tooltip: isDarkMode
                 ? 'Switch to light mode'
                 : 'Switch to dark mode',
-            icon: Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode),
+            icon: Icon(
+              isDarkMode ? Icons.light_mode : Icons.dark_mode,
+            ),
           ),
         ],
       ),
@@ -137,6 +141,7 @@ class HomePage extends StatelessWidget {
           ),
         ),
       ),
+      bottomNavigationBar: bottomNavigationBar,
     );
   }
 }
